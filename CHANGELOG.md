@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - Zappiti player device (local HTTP API, port 8990): online, playing and last media, polled.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 - Integration is local only (`transports: ["local"]`); the template demo devices, weather driver and their tests were removed.
 - The SDK is at its latest version, 0.16.1 (no upgrade was needed).
 
-[Unreleased]: https://github.com/gboulvin/gladys-zappiti/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-zappiti/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-zappiti/releases/tag/v1.1.0
