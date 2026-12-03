@@ -3,176 +3,342 @@
   "type": "device",
   "name": "Zappiti",
   "description": {
-    "en": "Lecteurs Zappiti",
-    "fr": "Intégration Zappiti pour Gladys Assistant.",
-    "de": "Zappiti-Integration für Gladys Assistant.",
-    "es": "Integración de Zappiti para Gladys Assistant."
+    "en": "Control and follow your Zappiti players on your local network",
+    "fr": "Pilotez et suivez vos lecteurs Zappiti sur votre réseau local",
+    "de": "Steuern und überwachen Sie Ihre Zappiti-Player im lokalen Netzwerk",
+    "es": "Controle y siga sus reproductores Zappiti en su red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-zappiti:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-zappiti/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the IP address of your Zappiti player. The player must be on the same network as Gladys, with its HTTP service enabled (port 8990).",
+        "fr": "Saisissez l'adresse IP de votre lecteur Zappiti. Le lecteur doit être sur le même réseau que Gladys, avec son service HTTP activé (port 8990).",
+        "de": "Geben Sie die IP-Adresse Ihres Zappiti-Players ein. Der Player muss im selben Netzwerk wie Gladys sein und seinen HTTP-Dienst aktiviert haben (Port 8990).",
+        "es": "Introduzca la dirección IP de su reproductor Zappiti. El reproductor debe estar en la misma red que Gladys, con su servicio HTTP activado (puerto 8990)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.hdland.fr/swagger/index.html",
+          "label": {
+            "en": "Zappiti Player API",
+            "fr": "API Zappiti Player",
+            "de": "Zappiti-Player-API",
+            "es": "API de Zappiti Player"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Player address",
+        "fr": "Adresse du lecteur",
+        "de": "Adresse des Players",
+        "es": "Dirección del reproductor"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or host name of the Zappiti player.",
+        "fr": "Adresse IP ou nom d'hôte du lecteur Zappiti.",
+        "de": "IP-Adresse oder Hostname des Zappiti-Players.",
+        "es": "Dirección IP o nombre de host del reproductor Zappiti."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "Port of the player HTTP service.",
+        "fr": "Port du service HTTP du lecteur.",
+        "de": "Port des HTTP-Dienstes des Players.",
+        "es": "Puerto del servicio HTTP del reproductor."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 8990,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "API key of the player, if it asks for one.",
+        "fr": "Clé d'API du lecteur, s'il en demande une.",
+        "de": "API-Schlüssel des Players, falls erforderlich.",
+        "es": "Clave de API del reproductor, si la pide."
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the player is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du lecteur, en secondes (une minute minimum).",
+        "de": "Wie oft der Player gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del reproductor, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "playback_started",
+      "label": {
+        "en": "Playback started",
+        "fr": "Lecture démarrée",
+        "de": "Wiedergabe gestartet",
+        "es": "Reproducción iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The player started playing a media.",
+        "fr": "Le lecteur a commencé à lire un média.",
+        "de": "Der Player hat die Wiedergabe eines Mediums gestartet.",
+        "es": "El reproductor empezó a reproducir un medio."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Media title",
+            "fr": "Titre du média",
+            "de": "Titel des Mediums",
+            "es": "Título del medio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "playback_stopped",
+      "label": {
+        "en": "Playback stopped",
+        "fr": "Lecture arrêtée",
+        "de": "Wiedergabe beendet",
+        "es": "Reproducción detenida"
+      },
+      "description": {
+        "en": "The player stopped playing.",
+        "fr": "Le lecteur a arrêté la lecture.",
+        "de": "Der Player hat die Wiedergabe beendet.",
+        "es": "El reproductor detuvo la reproducción."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Media title",
+            "fr": "Titre du média",
+            "de": "Titel des Mediums",
+            "es": "Título del medio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "player_offline",
+      "label": {
+        "en": "Player offline",
+        "fr": "Lecteur hors ligne",
+        "de": "Player offline",
+        "es": "Reproductor sin conexión"
+      },
+      "description": {
+        "en": "The player stopped answering on the network.",
+        "fr": "Le lecteur ne répond plus sur le réseau.",
+        "de": "Der Player antwortet im Netzwerk nicht mehr.",
+        "es": "El reproductor dejó de responder en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "play_last_media",
+      "label": {
+        "en": "Play last media",
+        "fr": "Reprendre le dernier média",
+        "de": "Letztes Medium abspielen",
+        "es": "Reproducir el último medio"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Start the last media played on the player.",
+        "fr": "Lance le dernier média lu sur le lecteur.",
+        "de": "Startet das zuletzt abgespielte Medium auf dem Player.",
+        "es": "Inicia el último medio reproducido en el reproductor."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "started",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Playback started",
+            "fr": "Lecture lancée",
+            "de": "Wiedergabe gestartet",
+            "es": "Reproducción iniciada"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Media title",
+            "fr": "Titre du média",
+            "de": "Titel des Mediums",
+            "es": "Título del medio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_player",
+      "label": {
+        "en": "Refresh the player",
+        "fr": "Rafraîchir le lecteur",
+        "de": "Player aktualisieren",
+        "es": "Actualizar el reproductor"
+      },
+      "description": {
+        "en": "Read the player now and report its state.",
+        "fr": "Lit le lecteur maintenant et indique son état.",
+        "de": "Liest den Player jetzt und meldet seinen Zustand.",
+        "es": "Lee el reproductor ahora e indica su estado."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "Conectado"
+          }
+        },
+        {
+          "key": "playing",
+          "type": "boolean",
+          "label": {
+            "en": "Playing",
+            "fr": "En lecture",
+            "de": "Wiedergabe läuft",
+            "es": "Reproduciendo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "player_status",
+      "label": {
+        "en": "Zappiti player",
+        "fr": "Lecteur Zappiti",
+        "de": "Zappiti-Player",
+        "es": "Reproductor Zappiti"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Connection, playback and last media of the player, with a resume button.",
+        "fr": "Connexion, lecture et dernier média du lecteur, avec un bouton de reprise.",
+        "de": "Verbindung, Wiedergabe und letztes Medium des Players mit Fortsetzen-Taste.",
+        "es": "Conexión, reproducción y último medio del reproductor, con botón de reanudar."
+      },
+      "icon": "film",
       "action_timeout_seconds": 15
     }
   ]
