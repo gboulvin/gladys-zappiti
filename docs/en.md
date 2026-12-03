@@ -1,6 +1,6 @@
 # Zappiti
 
-Lecteurs Zappiti
+Follow and control your Zappiti players from Gladys, over your local network (no cloud).
 
 ## Installation
 
@@ -10,11 +10,17 @@ Lecteurs Zappiti
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in: the **address** of the player (IP or host name), the **port** of its HTTP service (8990 by default), the **API key** if the player asks for one, and the **refresh interval**. Use the **Test the connection** button to check.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates a **Zappiti player** device with three features: **Online**, **Playing** and **Last media** (title, with season and episode for a series). Add them to your dashboards and use them in your scenes.
+
+## Scenes and dashboards
+
+- **Triggers**: _Playback started_ and _Playback stopped_ (variable `title`), _Player offline_.
+- **Actions**: _Play last media_ (outputs `started`, `title`) and _Refresh the player_ (outputs `online`, `playing`).
+- **Widget** _Zappiti player_: connection, playback, last media and a button to resume playback.
 
 ## Help
 

@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Zappiti integration, created from the Gladys JavaScript template.
+- Zappiti player device (local HTTP API, port 8990): online, playing and last media, polled.
+- Scene triggers `playback_started`, `playback_stopped`, `player_offline`; scene actions `play_last_media`, `refresh_player`; `player_status` dashboard widget.
+- "Test the connection" button and de/es translations of every text.
+
+### Changed
+
+- Integration is local only (`transports: ["local"]`); the template demo devices, weather driver and their tests were removed.
+- The SDK is at its latest version, 0.16.1 (no upgrade was needed).
 
 [Unreleased]: https://github.com/gboulvin/gladys-zappiti/commits/main
